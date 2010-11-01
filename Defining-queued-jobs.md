@@ -1,19 +1,13 @@
 
+## Examples
 
-## QueuedJobDescriptor
+The best way to learn about defining your own jobs is by checking the examples
 
-A QueuedJobDescriptor is the stored representation of a piece of work that could take a while to execute,
-because of which it is desireable to not have it executing in parallel to other jobs.
+* PublishItemsJob - A job used to publish all the children of a particular node. To create this job, run the PublishItemsTask passing in the parent as a request var (eg ?parent=1)
+* GenerateGoogleSitemapJob - A job used to create a google sitemap. If the googlesitemaps module is installed it will include priority settings as defined there, otherwise just produces a generic structure. To create an initial instance of this job, call dev/tasks/CreateDummyJob?name=GenerateGoogleSitemapJob. This will create the initial job and queue it; once the job has been run once, it will automatically schedule itself to be run again 24 hours later. 
+* CreateDummyJob - A very simple skeleton job. 
 
-A queued job should always attempt to report how many potential dataobjects will be affected by being executed;
-this will determine which queue it is placed within so that some shorter jobs can execute immediately without needing
-to wait for a potentially long running job.
-
-Note that in future this may/will be adapted to work with the messagequeue module to provide a more distributed
-approach to solving a very similar problem. The messagequeue module is a lot more generalised than this approach,
-and while this module solves a specific problem, it may in fact be better working in with the messagequeue module
-
-## API
+## API Overview
 
 The module comes with an AbstractQueuedJob class that defines many of the boilerplate functionality for the
 job to execute within the framework. An example job can be found in queuedjobs/code/jobs/PublishItemsJob.php.
@@ -66,3 +60,32 @@ via the CMS. This loop repeatedly calls *QueuedJob->process()* - each time this 
 code equivalent of 1 step in the overall process, updating its currentStep value each call, and finally updating
 the isComplete value if it is actually finished. After each return of *process()*, the job state is saved so that
 broken or paused jobs can be picked up again later.
+
+## Terminology
+
+The following are some key parts of the system that you should be familiar with
+
+### AbstractQueuedJob
+
+A subclass to define your own queued jobs based upon. You don't neeeed to use it, but it takes care of a lot of stuff for you. 
+
+### QueuedJobService
+
+A service for registering instances of queued jobs
+
+### QueuedJobProcessorTask 
+
+The task you run to have queued jobs processed. This must be set up to run via cron. 
+
+### QueuedJobDescriptor
+
+A QueuedJobDescriptor is the stored representation of a piece of work that could take a while to execute,
+because of which it is desireable to not have it executing in parallel to other jobs.
+
+A queued job should always attempt to report how many potential dataobjects will be affected by being executed;
+this will determine which queue it is placed within so that some shorter jobs can execute immediately without needing
+to wait for a potentially long running job.
+
+Note that in future this may/will be adapted to work with the messagequeue module to provide a more distributed
+approach to solving a very similar problem. The messagequeue module is a lot more generalised than this approach,
+and while this module solves a specific problem, it may in fact be better working in with the messagequeue module
