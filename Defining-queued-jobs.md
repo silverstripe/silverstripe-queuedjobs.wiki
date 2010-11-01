@@ -1,4 +1,3 @@
-
 ## Examples
 
 The best way to learn about defining your own jobs is by checking the examples
@@ -33,11 +32,11 @@ to start execution after particular datetime.
 * _Job Properties_ QueuedJobs inherited from the AbstractQueuedJob have a default mechanism for persisting values via 
 the __set and __get mechanism that stores items in the *jobData* map, which is serialize()d between executions of
 the job processing. The framework itself expects the following properties to be set by a job to ensure that jobs
-execute smoothly and can be paused/stopped/restarted.
-  * *totalSteps* - the total number of steps in the job
-  * *currentStep* - the current step in the job
-  * *isComplete* - whether the job is complete yet. This MUST be set to true for the job to be removed from the queue
-  * *messages* - an array that contains a list of messages about the job that can be displayed to the user via the CMS
+execute smoothly and can be paused/stopped/restarted. **YOU MUST DEFINE THESE!**
+  * **totalSteps** - the total number of steps in the job
+  * **currentStep** - the current step in the job
+  * **isComplete** - whether the job is complete yet. This MUST be set to true for the job to be removed from the queue
+  * **messages** - an array that contains a list of messages about the job that can be displayed to the user via the CMS
 * _Switching Users_ Jobs can be specified to run as a particular user. By default this is the user that created
 the job, however it can be changed by setting the value returned by setting a user via the RunAs
 relationship of the job.
