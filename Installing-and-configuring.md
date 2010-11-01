@@ -1,3 +1,5 @@
+
+* Extract the package to the 'queuedjobs' directory
 * Install the cronjob needed to manage all the jobs within the system. It is best to have this execute as the
 same user as your webserver - this prevents any problems with file permissions.
 
