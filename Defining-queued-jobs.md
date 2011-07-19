@@ -22,10 +22,8 @@ to return a title via *getTitle()* - this is so that users can be shown what's r
 is NOT queued up; this prevents duplicate jobs being added to a queue, but in some cases that may be the
 intention. If so, you'll need to override the getSignature() method in your custom job class and make sure
 to return a unique signature for each instantiation of the job.
-* _Job Type_ Typically, you'll want to use the default QueuedJob::QUEUED type for the job. In some cases you may
-want to use the QueuedJob::IMMEDIATE type - this forces execution of the job at the end of the currently
-processing request. Carefully consider what you're trying to do in this case - it may just be better to
-execute the code directly.
+* _Job Type_ You can use either QueuedJob::QUEUED, which will mean the job will run within a minute (due to the cronjob), or QueuedJob::IMMEDIATE, which will execute the job as soon as possible. This forces execution of the job at the end of the currently
+processing request, OR if you have set QueuedJobService::$use_shutdown_function = false, a monitoring job to trigger the execution of the job queue (see the lsyncd config section). This job type is useful for doing small things (such as deleting a few items at a time, indexing content in a separate search indexer, etc)
 * _queueJob()_ To actually add a job to a queue, you call QueuedJobService->queueJob(Job $job, $startAfter=null).
 This will add the job to whichever queue is relevant, with whatever 'startAfter' (a date in Y-m-d H:i:s format)
 to start execution after particular datetime.
