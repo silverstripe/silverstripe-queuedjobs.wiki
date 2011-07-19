@@ -10,7 +10,7 @@ that processes this queue. Its time of execution can be left a little longer.
 > */15 * * * * php /path/to/silverstripe/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask queue=3
 
 * If you're on windows, you can use the system scheduler.
-* To test things are working, from your browser run the http://path.to.silverstripe/dev/tasks/CreateDummyJob action; this will create a dummy job on the 'Jobs' tab of the CMS
+* To test things are working, from your browser run the http://path.to.silverstripe/dev/tasks/CreateQueuedJobTask action; this will create a dummy job on the 'Jobs' tab of the CMS
 * To execute the job manually, navigate to http://path.to.silverstripe/dev/tasks/ProcessJobQueueTask (or dev/tasks/ProcessJobQueueTask?queue=3 if there was more than 50 items in the job). The cronjob effective executes this exact same action when it triggers.
 * From your code, add a new job for execution.
 
