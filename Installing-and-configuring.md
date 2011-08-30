@@ -1,11 +1,9 @@
 * Extract the package to the 'queuedjobs' directory
-* Install the cronjob needed to manage all the jobs within the system. It is best to have this execute as the
-same user as your webserver - this prevents any problems with file permissions.
+* Install the cronjob needed to manage all the jobs within the system. It is best to have this execute as the same user as your webserver - this prevents any problems with file permissions. Remember, you can add > `/dev/null 2>&1` to this line to have any output silenced (otherwise you may get mailbombed by any SS output during job execution)
 
 > */1 * * * * php /path/to/silverstripe/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask
 
-* If your code is to make use of the 'long' jobs, ie that could take minutes (days!? hah) to process, also install another task
-that processes this queue. Its time of execution can be left a little longer.
+* If your code is to make use of the 'long' jobs, ie that could take minutes (days!? hah) to process, also install another task that processes this queue. Its time of execution can be left a little longer.
 
 > */15 * * * * php /path/to/silverstripe/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask queue=3
 
@@ -18,6 +16,7 @@ that processes this queue. Its time of execution can be left a little longer.
 	singleton('QueuedJobService')->queueJob($publish);
 
 * To schedule a job to be executed at some point in the future, pass a date through with the call to queueJob
+
 The following will run the publish job in 1 day's time from now. 
 
 	$publish = new PublishItemsJob(21);
