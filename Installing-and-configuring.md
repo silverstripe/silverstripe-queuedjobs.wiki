@@ -1,7 +1,7 @@
 * Extract the package to the 'queuedjobs' directory
 * Install the cronjob needed to manage all the jobs within the system. It is best to have this execute as the same user as your webserver - this prevents any problems with file permissions. Remember, you can add > `/dev/null 2>&1` to this line to have any output silenced (otherwise you may get mailbombed by any SS output during job execution)
 
-> */1 * * * * php /path/to/silverstripe/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask
+> */1 * * * * php /path/to/silverstripe/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask queue=2
 
 * If your code is to make use of the 'long' jobs, ie that could take minutes (days!? hah) to process, also install another task that processes this queue. Its time of execution can be left a little longer.
 
