@@ -15,3 +15,9 @@ To get started
 
 * [[Installing and configuring]]
 * [[Defining queued jobs]]
+
+## Some common issues
+
+The cronjobs for processing the queue will spit out data due to the nature of sapphire/cli-script.php . Therefore, you will want to redirect stdout to /dev/null, or set MAILTO="" at the top of your crontab file. 
+
+lx-berlin has contributed some further notes at [[possible-cron-error-messages]]
