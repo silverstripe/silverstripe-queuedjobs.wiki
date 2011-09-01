@@ -2,26 +2,26 @@ Each time the cronjob is executed (every minute) you will by default receive an 
 If you get some warnings and notices then maybe you want to get rid of those.
 I got the following:
 
-**PHP Warning:  Directive 'safe_mode' is deprecated in PHP 5.3 and greater in Unknown on line 0 **
+_PHP Warning:  Directive 'safe_mode' is deprecated in PHP 5.3 and greater in Unknown on line 0_
 
--> edit the php.ini and set safe_mode = off
+*edit the php.ini and set safe_mode = off*
 
+_PHP Warning:  Director::protocolAndHost() lacks sufficient information - HTTP_HOST not set.  You probably want to define $_FILE_TO_URL_MAPPING in your _ss_environment.php as instructed on the "sake" page of the doc.silverstripe.com wiki in /var/www/vhosts/my-project.com/httpdocs/sapphire/core/control/Director.php on line 388_
 
-PHP Warning:  Director::protocolAndHost() lacks sufficient information - HTTP_HOST not set.  You probably want to define $_FILE_TO_URL_MAPPING in your _ss_environment.php as instructed on the "sake" page of the doc.silverstripe.com wiki in /var/www/vhosts/my-project.com/httpdocs/sapphire/core/control/Director.php on line 388 
-
--> add a file _ss_environment.php to your main project directory. i my case:
+*add a file _ss_environment.php to your main project directory. i my case:*
+----
 <?php
   global $_FILE_TO_URL_MAPPING;
   $_FILE_TO_URL_MAPPING['/var/www/vhosts/my-project.com'] = 'http://www.my-project';
 ?>
+----
 
+_PHP Notice:  Undefined index: REQUEST_URI in /var/www/vhosts/my-project.com/httpdocs/dashboard/_config.php on line 2
+Warning: You probably want to define $_FILE_TO_URL_MAPPING in your _ss_environment.php as instructed on the "sake" page of the doc.silverstripe.org wiki Running task 'ProcessJobQueueTask'..._
 
-PHP Notice:  Undefined index: REQUEST_URI in /var/www/vhosts/my-project.com/httpdocs/dashboard/_config.php on line 2
-Warning: You probably want to define $_FILE_TO_URL_MAPPING in your _ss_environment.php as instructed on the "sake" page of the doc.silverstripe.org wiki Running task 'ProcessJobQueueTask'...
-
--> If you are using the dashboard module, fix its _config.php (if it isnt fixed in the next version itself anyway)
+*If you are using the dashboard module, fix its _config.php (if it isnt fixed in the next version itself anyway)*
+----
 // if we are running php from the commandline, there is no $_SERVER['REQUEST_URI']
-
 if (isset($_SERVER['REQUEST_URI'])) {
     $curUrl = explode("?",$_SERVER['REQUEST_URI']);
 
@@ -38,5 +38,6 @@ if (isset($_SERVER['REQUEST_URI'])) {
 }
 CMSMain::$url_segment = 'cms';
 CMSMenu::replace_menu_item('CMSMain', 'Site Content', 'admin/cms/', 'CMSMain', 41);
+----
 
 [2011-08-30 22:20:01] Processing queue 2 [2011-08-30 22:20:01] No new jobs
