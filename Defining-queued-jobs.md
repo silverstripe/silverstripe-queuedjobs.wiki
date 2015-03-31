@@ -10,13 +10,30 @@ The best way to learn about defining your own jobs is by checking the examples
 
 The module comes with an AbstractQueuedJob class that defines many of the boilerplate functionality for the
 job to execute within the framework. An example job can be found in queuedjobs/code/jobs/PublishItemsJob.php.
+
 The key points to be aware of are
 
 * _Creating a new job_ When defining the constructor for your job, be aware that the QueuedJobService will, when
-loading the job for execution, create an object of your job type without passing any parameters. Therefore,
-if you want to pass parameters when initially creating the job, make sure to provide defaults
-(eg *__construct($param=null)*), and that their presence is detected before being used. Additionally, make sure
-to return a title via *getTitle()* - this is so that users can be shown what's running in the CMS admin.
+loading the job for execution, create an object of your job type without passing any parameters. Therefore, if you want to pass parameters when initially creating the job, make sure to provide defaults
+(eg *__construct($param=null)*), and that their presence is detected before being used. So the base rules for `__construct`ors are
+
+a) they must have default parameters, as the JobService will re-create the job class passing through no constructor params
+b) you must have logic in your constructor that can determine if it's been constructed by the job service, or by user-land code, and whether the constructor params are to be used.
+
+The kind of logic to use in your constructor could be something like
+
+```php 
+
+public function __construct($to = null) {
+    if ($to) {
+        // we know that we've been called by user code, so
+        // do the real initialisation work
+    } 
+}
+Of course, the other alternative is to set properties on the job directly after constructing it from your own code.
+```
+
+* Make sure to return a title via *getTitle()* - this is so that users can be shown what's running in the CMS admin.
 * _Job Signatures_ When a job is added to the job queue, it is assigned a unique key based on the parameters of the job
 (see AbstractQueuedJob->getSignature()). If a job is already in the queue with the same signature, the new job
 is NOT queued up; this prevents duplicate jobs being added to a queue, but in some cases that may be the
