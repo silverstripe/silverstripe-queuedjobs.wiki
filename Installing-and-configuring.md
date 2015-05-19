@@ -1,11 +1,11 @@
 * Extract the package to the 'queuedjobs' directory
 * Install the cronjob needed to manage all the jobs within the system. It is best to have this execute as the same user as your webserver - this prevents any problems with file permissions. Remember, you can add > `/dev/null 2>&1` to this line to have any output silenced (otherwise you may get mailbombed by any SS output during job execution)
 
-> */1 * * * * php /path/to/silverstripe/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask queue=2
+> */1 * * * * php /path/to/silverstripe/framework/cli-script.php dev/tasks/ProcessJobQueueTask queue=2
 
 * If your code is to make use of the 'long' jobs, ie that could take minutes (days!? hah) to process, also install another task that processes this queue. Its time of execution can be left a little longer.
 
-> */15 * * * * php /path/to/silverstripe/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask queue=3
+> */15 * * * * php /path/to/silverstripe/framework/cli-script.php dev/tasks/ProcessJobQueueTask queue=3
 
 * If you're on windows, you can use the system scheduler.
 * To test things are working, from your browser run the http://path.to.silverstripe/dev/tasks/CreateQueuedJobTask action; this will create a dummy job on the 'Jobs' tab of the CMS
@@ -40,7 +40,7 @@ The following is an example config /etc/lsyncd.conf
 
 	-- Define the command and path for the each system being monitored here, where webuser is the user your webserver
 	-- runs as
-	runcmd = "/sbin/runuser webuser -c \"/usr/bin/php /var/www/sitepath/sapphire/cli-script.php dev/tasks/ProcessJobQueueTask job=\"$1\" /var/www/sitepath/sapphire/silverstripe-cache/queuedjobs\""
+	runcmd = "/sbin/runuser webuser -c \"/usr/bin/php /var/www/sitepath/framework/cli-script.php dev/tasks/ProcessJobQueueTask job=\"$1\" /var/www/sitepath/framework/silverstripe-cache/queuedjobs\""
 
 	site_processor = {
 		onCreate = function(event)
@@ -50,4 +50,3 @@ The following is an example config /etc/lsyncd.conf
 	}
 
 	sync{site_processor, source="/var/www/sitepath/silverstripe-cache/queuedjobs"}
-
