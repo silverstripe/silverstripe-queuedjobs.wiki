@@ -12,7 +12,7 @@ _PHP Warning:  Director::protocolAndHost() lacks sufficient information - HTTP_H
 ----
 <?php
   global $_FILE_TO_URL_MAPPING;
-  $_FILE_TO_URL_MAPPING['/var/www/vhosts/my-project.com'] = 'http://www.my-project';
+  $_FILE_TO_URL_MAPPING['/var/www/vhosts/my-project.com'] = 'http://www.my-project.co.nz';
 ?>
 ----
 
@@ -23,7 +23,7 @@ Warning: You probably want to define $_FILE_TO_URL_MAPPING in your _ss_environme
 ----
 // if we are running php from the commandline, there is no $_SERVER['REQUEST_URI']
 if (isset($_SERVER['REQUEST_URI'])) {
-    $curUrl = explode("?",$_SERVER['REQUEST_URI']);
+    $curUrl = explode("?", $_SERVER['REQUEST_URI']);
 
     if(
         ($curUrl[0] == Director::baseURL() . 'admin/' ||
