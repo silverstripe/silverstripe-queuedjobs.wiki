@@ -13,12 +13,11 @@ job to execute within the framework. An example job can be found in queuedjobs/c
 
 The key points to be aware of are
 
-* _Creating a new job_ When defining the constructor for your job, be aware that the QueuedJobService will, when
+* When defining the constructor for your job, be aware that the QueuedJobService will, when
 loading the job for execution, create an object of your job type without passing any parameters. Therefore, if you want to pass parameters when initially creating the job, make sure to provide defaults
 (eg *__construct($param=null)*), and that their presence is detected before being used. So the base rules for `__construct`ors are
-
-a) they must have default parameters, as the JobService will re-create the job class passing through no constructor params
-b) you must have logic in your constructor that can determine if it's been constructed by the job service, or by user-land code, and whether the constructor params are to be used.
+  * they must have default parameters, as the JobService will re-create the job class passing through no constructor params
+  * you must have logic in your constructor that can determine if it's been constructed by the job service, or by user-land code, and whether the constructor params are to be used.
 
 The kind of logic to use in your constructor could be something like
 
@@ -30,32 +29,31 @@ public function __construct($to = null) {
         // do the real initialisation work
     } 
 }
-Of course, the other alternative is to set properties on the job directly after constructing it from your own code.
 ```
 
-* Make sure to return a title via *getTitle()* - this is so that users can be shown what's running in the CMS admin.
-* _Job Signatures_ When a job is added to the job queue, it is assigned a unique key based on the parameters of the job
-(see AbstractQueuedJob->getSignature()). If a job is already in the queue with the same signature, the new job
-is NOT queued up; this prevents duplicate jobs being added to a queue, but in some cases that may be the
-intention. If so, you'll need to override the getSignature() method in your custom job class and make sure
-to return a unique signature for each instantiation of the job.
-* _Job Type_ You can use either QueuedJob::QUEUED, which will mean the job will run within a minute (due to the cronjob), or QueuedJob::IMMEDIATE, which will execute the job as soon as possible. This forces execution of the job at the end of the currently
-processing request, OR if you have set QueuedJobService::$use_shutdown_function = false, a monitoring job to trigger the execution of the job queue (see the lsyncd config section). This job type is useful for doing small things (such as deleting a few items at a time, indexing content in a separate search indexer, etc)
-* _queueJob()_ To actually add a job to a queue, you call QueuedJobService->queueJob(Job $job, $startAfter=null).
-This will add the job to whichever queue is relevant, with whatever 'startAfter' (a date in Y-m-d H:i:s format)
-to start execution after particular datetime.
-* _Job Properties_ QueuedJobs inherited from the AbstractQueuedJob have a default mechanism for persisting values via 
-the __set and __get mechanism that stores items in the *jobData* map, which is serialize()d between executions of
-the job processing. The framework itself expects the following properties to be set by a job to ensure that jobs
-execute smoothly and can be paused/stopped/restarted. **YOU MUST DEFINE THESE!**
+Of course, the other alternative is to set properties on the job directly after constructing it from your own code.
+
+* **_Job Properties_** QueuedJobs inherited from the AbstractQueuedJob have a default mechanism for persisting values via the __set and __get mechanism that stores items in the *jobData* map, which is serialize()d between executions of the job processing. All you need to do from within your job is call `$this->myProperty = 'somevalue';`, and it will be automatically persisted for you; HOWEVER, on subsequent creation of the job object (ie, in the `__constructor()`) these properties _have not_ been loaded, so you _cannot_ rely on them at that point. 
+* **_Special Properties_** The queuedjobs framework itself expects the following properties to be set by a job to ensure that jobs execute smoothly and can be paused/stopped/restarted. **YOU MUST DEFINE THESE for this to be effectively hooked **
   * **totalSteps** - the total number of steps in the job
   * **currentStep** - the current step in the job
   * **isComplete** - whether the job is complete yet. This MUST be set to true for the job to be removed from the queue
   * **messages** - an array that contains a list of messages about the job that can be displayed to the user via the CMS
-* _Switching Users_ Jobs can be specified to run as a particular user. By default this is the user that created
+* **_Titles_** Make sure to return a title via *getTitle()* - this is so that users can be shown what's running in the CMS admin.
+* **_Job Signatures_** When a job is added to the job queue, it is assigned a unique key based on the parameters of the job
+(see AbstractQueuedJob->getSignature()). If a job is already in the queue with the same signature, the new job
+is NOT queued up; this prevents duplicate jobs being added to a queue, but in some cases that may be the
+intention. If so, you'll need to override the getSignature() method in your custom job class and make sure
+to return a unique signature for each instantiation of the job.
+* **_Job Type_** You can use either QueuedJob::QUEUED, which will mean the job will run within a minute (due to the cronjob), or QueuedJob::IMMEDIATE, which will execute the job as soon as possible. This forces execution of the job at the end of the currently
+processing request, OR if you have set QueuedJobService::$use_shutdown_function = false, a monitoring job to trigger the execution of the job queue (see the lsyncd config section). This job type is useful for doing small things (such as deleting a few items at a time, indexing content in a separate search indexer, etc)
+* **_queueJob()_** To actually add a job to a queue, you call QueuedJobService->queueJob(Job $job, $startAfter=null).
+This will add the job to whichever queue is relevant, with whatever 'startAfter' (a date in Y-m-d H:i:s format)
+to start execution after particular datetime.
+* **_Switching Users_** Jobs can be specified to run as a particular user. By default this is the user that created
 the job, however it can be changed by setting the value returned by setting a user via the RunAs
 relationship of the job.
-* _Job Execution_ The following sequence occurs at job execution
+* **_Job Execution_** The following sequence occurs at job execution
   * The cronjob looks for jobs that need execution.
   * The job is passed to QueuedJobService->runJob()
   * The user to run as is set into the session
